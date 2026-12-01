@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import { SITE_CONFIG } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  whatsappMessage?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = SITE_CONFIG.seo.defaultTitle,
+  description = SITE_CONFIG.seo.defaultDescription,
+  whatsappMessage,
+  canonicalPath = Astro.url.pathname,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.seo.siteUrl).toString();
+const ga4Id = SITE_CONFIG.analytics.ga4MeasurementId;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: SITE_CONFIG.companyName,
+  url: SITE_CONFIG.seo.siteUrl,
+  logo: new URL(SITE_CONFIG.logos.lightBg, SITE_CONFIG.seo.siteUrl).toString(),
+  telephone: SITE_CONFIG.contact.phonePrimary,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Plot 1019 Gimbiya Street, Garki',
+    addressLocality: 'Abuja',
+    addressRegion: 'FCT',
+    addressCountry: 'NG'
+  },
+  areaServed: ['Abuja', 'Makurdi', 'Nigeria']
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href={SITE_CONFIG.logos.lightBg} />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_CONFIG.companyName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(SITE_CONFIG.logos.lightBg, SITE_CONFIG.seo.siteUrl).toString()} />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+
+    <!-- Optional Google Analytics 4 (Rendered only when real Measurement ID is configured) -->
+    {ga4Id && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
+        <script is:inline define:vars={{ ga4Id }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', ga4Id);
+        </script>
+      </>
+    )}
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat message={whatsappMessage} />
+  </body>
+</html>

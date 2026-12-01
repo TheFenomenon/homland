@@ -1,0 +1,609 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROPERTIES, type PropertyItem } from '../../data/properties';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../../data/site';
+
+export function getStaticPaths() {
+  return PROPERTIES.map((property) => ({
+    params: { slug: property.slug },
+    props: { property },
+  }));
+}
+
+interface Props {
+  property: PropertyItem;
+}
+
+const { property } = Astro.props;
+const whatsappUrl = buildWhatsAppUrl(property.whatsappMessage);
+const contactPreselectUrl = `/contact/?property=${encodeURIComponent(property.name)}`;
+const otherProperties = PROPERTIES.filter((p) => p.slug !== property.slug);
+---
+
+<BaseLayout
+  title={`${property.name} — ${property.city} | ${SITE_CONFIG.companyName}`}
+  description={property.shortSummary}
+  whatsappMessage={property.whatsappMessage}
+>
+  <!-- Breadcrumb & Estate Header -->
+  <section class="estate-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/properties/">Properties</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{property.name}</span>
+      </nav>
+
+      <div class="estate-header-grid">
+        <div>
+          <span class="eyebrow">{property.location}</span>
+          <h1>{property.name}</h1>
+          <p class="estate-lead">{property.shortSummary}</p>
+        </div>
+
+        <div class="estate-price-box">
+          <span class="price-label">Starting / Listed Price</span>
+          <div class="price-value">{property.headlinePrice}</div>
+          <p class="price-sub">{property.depositSummary}</p>
+          <div class="price-box-actions">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+              style="width: 100%;"
+            >
+              Enquire About {property.name} on WhatsApp
+            </a>
+            <a href={contactPreselectUrl} class="btn btn-outline-light" style="width: 100%;">
+              Book Inspection / Written Enquiry
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Structure & Main Content -->
+  <section class="section">
+    <div class="container estate-body-grid">
+      <div class="estate-main">
+        <!-- Gallery Structure (Clearly Labeled Illustrative Placeholders) -->
+        <div class="gallery-section">
+          <div class="gallery-main-frame" role="img" aria-label={`Illustrative estate overview for ${property.name}`}>
+            <svg viewBox="0 0 800 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="gallery-svg">
+              <rect width="800" height="420" fill="#171717" />
+              <path d="M0 340L220 240L430 315L620 205L800 290V420H0V340Z" fill="#222222" />
+              <rect x="250" y="130" width="300" height="175" rx="3" stroke="#F15A24" stroke-width="3" fill="#1E1E1E" />
+              <path d="M225 142L400 58L575 142" stroke="#F15A24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="300" y="175" width="55" height="55" stroke="#777777" stroke-width="2" />
+              <rect x="445" y="175" width="55" height="55" stroke="#777777" stroke-width="2" />
+              <rect x="372" y="235" width="56" height="70" fill="#F15A24" fill-opacity="0.25" stroke="#F15A24" stroke-width="2" />
+            </svg>
+            <div class="gallery-caption">
+              <strong>{property.name} — Architectural Concept Placeholder</strong>
+              <span>{property.mediaNotice}</span>
+            </div>
+          </div>
+
+          <div class="gallery-thumbs">
+            <div class="thumb-placeholder">
+              <span>Estate Layout / Masterplan</span>
+              <small>Awaiting official site media</small>
+            </div>
+            <div class="thumb-placeholder">
+              <span>Access Road & Gatehouse</span>
+              <small>Awaiting official site media</small>
+            </div>
+            <div class="thumb-placeholder">
+              <span>Surrounding Corridor</span>
+              <small>Awaiting official site media</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overview -->
+        <div class="content-block">
+          <h2>About {property.name}</h2>
+          <p>{property.description}</p>
+        </div>
+
+        <!-- Available Options & Pricing -->
+        <div class="content-block">
+          <h2>Available Property Options & Pricing</h2>
+          <div class="options-grid">
+            {property.specifications.options.map((opt) => (
+              <div class="option-card">
+                {opt.size && <span class="option-size">{opt.size}</span>}
+                <h3>{opt.label}</h3>
+                <p class="option-price">{opt.price}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Key Specifications -->
+        <div class="content-block">
+          <h2>Estate Specifications & Terms</h2>
+          <dl class="specs-list">
+            <div>
+              <dt>Location</dt>
+              <dd>{property.location}</dd>
+            </div>
+            <div>
+              <dt>Property Type</dt>
+              <dd>{property.specifications.propertyTypes}</dd>
+            </div>
+            <div>
+              <dt>Title Documentation</dt>
+              <dd>{property.specifications.titleDocument}</dd>
+            </div>
+            <div>
+              <dt>Payment Arrangement</dt>
+              <dd>{property.specifications.paymentPlan}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Landmarks & Facilities -->
+        <div class="two-col-lists">
+          <div class="list-box">
+            <h3>Key Landmarks & Accessibility</h3>
+            <ul class="detail-list">
+              {property.specifications.landmarks.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="list-box">
+            <h3>Estate Facilities & Infrastructure</h3>
+            <ul class="detail-list">
+              {property.specifications.infrastructure.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Conversion Sidebar -->
+      <aside class="estate-sidebar">
+        <div class="sidebar-card">
+          <span class="eyebrow">Direct Sales Desk</span>
+          <h3>Interested in {property.name}?</h3>
+          <p>
+            Speak directly with our property advisors to confirm current plot/unit availability, request documentation samples, or book a physical or virtual inspection.
+          </p>
+
+          <div class="sidebar-buttons">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+              style="width: 100%;"
+            >
+              Chat on WhatsApp Now
+            </a>
+            <a href={contactPreselectUrl} class="btn btn-dark" style="width: 100%;">
+              Request Callback / Inspection
+            </a>
+          </div>
+
+          <div class="sidebar-phones">
+            <span>Direct Sales Lines:</span>
+            <strong>{SITE_CONFIG.contact.phonePrimary}</strong>
+            <strong>{SITE_CONFIG.contact.phoneSecondary}</strong>
+          </div>
+        </div>
+
+        <div class="sidebar-card sidebar-card--warm">
+          <h4>Explore Other Estates</h4>
+          <ul class="other-estates-list">
+            {otherProperties.map((other) => (
+              <li>
+                <a href={`/properties/${other.slug}/`}>
+                  <strong>{other.name}</strong>
+                  <span>{other.location} • {other.headlinePrice}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .estate-hero {
+    background-color: var(--color-bg-warm);
+    padding-block: var(--space-12);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-6);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .estate-header-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .estate-header-grid {
+      grid-template-columns: 1.3fr 0.85fr;
+    }
+  }
+
+  .estate-hero h1 {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    margin-bottom: var(--space-4);
+  }
+
+  .estate-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-body);
+    max-width: 640px;
+  }
+
+  .estate-price-box {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    border-top: 4px solid var(--color-primary);
+  }
+
+  .price-label {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #A3A3A3;
+  }
+
+  .price-value {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 800;
+    color: var(--color-white);
+    margin-block: 4px;
+  }
+
+  .price-sub {
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-bottom: var(--space-6);
+  }
+
+  .price-box-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  /* Main Body Layout */
+  .estate-body-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .estate-body-grid {
+      grid-template-columns: 1.45fr 0.8fr;
+    }
+  }
+
+  .gallery-section {
+    margin-bottom: var(--space-12);
+  }
+
+  .gallery-main-frame {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-dark);
+  }
+
+  .gallery-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .gallery-caption {
+    padding: var(--space-3) var(--space-4);
+    background-color: #1F1F1F;
+    color: #D4D4D4;
+    font-size: var(--text-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .gallery-caption strong {
+    color: var(--color-white);
+  }
+
+  .gallery-thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .thumb-placeholder {
+    background-color: var(--color-bg-warm);
+    border: 1px dashed #CFCBC2;
+    border-radius: var(--radius-sm);
+    padding: var(--space-3);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .thumb-placeholder span {
+    font-family: var(--font-heading);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-dark);
+  }
+
+  .thumb-placeholder small {
+    font-size: 11px;
+    color: var(--color-text-muted);
+  }
+
+  .content-block {
+    margin-bottom: var(--space-12);
+  }
+
+  .content-block h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .content-block p {
+    color: var(--color-text-body);
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .options-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+  }
+
+  .option-card {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-warm);
+  }
+
+  .option-size {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+    margin-bottom: var(--space-1);
+  }
+
+  .option-card h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+  }
+
+  .option-price {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    color: var(--color-dark) !important;
+  }
+
+  .specs-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  @media (min-width: 640px) {
+    .specs-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .specs-list > div {
+    padding: var(--space-4) var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+  }
+
+  .specs-list dt {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    margin-bottom: 4px;
+  }
+
+  .specs-list dd {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-dark);
+  }
+
+  .two-col-lists {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 640px) {
+    .two-col-lists {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .list-box {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .list-box h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid var(--color-primary);
+  }
+
+  .detail-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text-body);
+  }
+
+  .detail-list li {
+    position: relative;
+    padding-left: 1.35rem;
+  }
+
+  .detail-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-weight: 900;
+  }
+
+  /* Sidebar */
+  .estate-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 1024px) {
+    .estate-sidebar {
+      position: sticky;
+      top: 120px;
+    }
+  }
+
+  .sidebar-card {
+    padding: var(--space-8);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sidebar-card--warm {
+    background-color: var(--color-bg-warm);
+    box-shadow: none;
+  }
+
+  .sidebar-card h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .sidebar-card h4 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-4);
+  }
+
+  .sidebar-card p {
+    font-size: var(--text-sm);
+    color: var(--color-text-body);
+    margin-bottom: var(--space-6);
+  }
+
+  .sidebar-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .sidebar-phones {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .sidebar-phones strong {
+    font-size: var(--text-sm);
+    color: var(--color-dark);
+  }
+
+  .other-estates-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .other-estates-list a {
+    display: block;
+    padding: var(--space-3);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition-fast);
+  }
+
+  .other-estates-list a:hover {
+    border-color: var(--color-primary);
+  }
+
+  .other-estates-list strong {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-dark);
+  }
+
+  .other-estates-list span {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+</style>

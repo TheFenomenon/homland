@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PropertyCard from '../../components/PropertyCard.astro';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../../data/site';
+import { PROPERTIES } from '../../data/properties';
+---
+
+<BaseLayout
+  title={`Properties for Sale in Abuja & Makurdi | ${SITE_CONFIG.companyName}`}
+  description="Compare residential and investment estates by Homland Ivy Homes Limited: Zenith Crest (Kuje, Abuja), Brook 1 Rockville Estate (Dawaki, Abuja), and Ivy City Estate (Makurdi)."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Property Directory</span>
+      <h1>Our Estates in Abuja & Makurdi</h1>
+      <p class="page-lead">
+        Explore our three active residential and land investment developments. Select any property to review pricing options, title details, estate facilities, and landmarks.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="properties-grid">
+        {PROPERTIES.map((property) => (
+          <PropertyCard property={property} />
+        ))}
+      </div>
+
+      <!-- Quick At-a-Glance Comparison -->
+      <div class="comparison-block">
+        <h2>At-a-Glance Portfolio Comparison</h2>
+        <div class="table-scroll">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Estate Name</th>
+                <th>Location</th>
+                <th>Offering / Unit Type</th>
+                <th>Price & Deposit</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PROPERTIES.map((property) => (
+                <tr>
+                  <td>
+                    <a href={`/properties/${property.slug}/`} class="table-estate-link">
+                      {property.name}
+                    </a>
+                  </td>
+                  <td>{property.location}</td>
+                  <td>{property.specifications.propertyTypes}</td>
+                  <td>
+                    <strong>{property.headlinePrice}</strong>
+                    <div class="table-sub">{property.depositSummary}</div>
+                  </td>
+                  <td>
+                    <a href={`/properties/${property.slug}/`} class="btn btn-dark btn-sm">
+                      Details
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--warm">
+    <div class="container" style="text-align: center; max-width: 720px;">
+      <span class="eyebrow">Need Guidance Choosing?</span>
+      <h2 style="font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: 1rem;">
+        Not Sure Which Estate Fits Your Budget or Goal?
+      </h2>
+      <p style="color: var(--color-text-body); margin-bottom: 2rem;">
+        Tell our sales team whether you are looking for land banking, immediate residential building, or a finished/semi-finished duplex in Abuja or Makurdi.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+        <a
+          href={buildWhatsAppUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp"
+        >
+          Ask Our Sales Team on WhatsApp
+        </a>
+        <a href="/contact/" class="btn btn-outline">
+          Submit a Written Enquiry
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--color-bg-warm);
+    padding-block: var(--space-16);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: var(--space-4);
+  }
+
+  .page-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-body);
+    max-width: 680px;
+  }
+
+  .properties-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    margin-bottom: var(--space-16);
+  }
+
+  @media (min-width: 768px) {
+    .properties-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .properties-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .comparison-block h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-6);
+  }
+
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: var(--text-sm);
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: var(--space-4);
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .comparison-table th {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .comparison-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .table-estate-link {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-dark);
+  }
+
+  .table-estate-link:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .table-sub {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-top: 2px;
+  }
+</style>

@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../data/site';
+import { PROPERTIES } from '../data/properties';
+---
+
+<BaseLayout
+  title={`About Us | ${SITE_CONFIG.companyName}`}
+  description={`Learn about ${SITE_CONFIG.companyName}, a Nigerian real estate and property development company offering estates in Abuja and Makurdi.`}
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">About the Company</span>
+      <h1>{SITE_CONFIG.companyName}</h1>
+      <p class="page-lead">
+        A Nigerian real estate and property development company focused on connecting residential buyers and property investors with opportunities in Abuja and Makurdi.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-main">
+        <h2>Company Overview</h2>
+        <p>
+          <strong>{SITE_CONFIG.companyName}</strong> operates in Nigeria’s real estate and property development sector, offering residential and land ownership opportunities in key corridors of the Federal Capital Territory (Abuja) and Benue State (Makurdi).
+        </p>
+        <p>
+          We serve both domestic Nigerian buyers and Nigerians in the diaspora or international investors seeking structured guidance, transparent communication, and direct access to our sales team before making a property commitment.
+        </p>
+
+        <div class="placeholder-notice" style="margin-block: 2rem;">
+          <strong>Editable Company Profile Placeholder:</strong> Official founding background, corporate mission & vision statements, CAC registration highlights, and executive leadership profiles will be published here once approved by the CEO.
+        </div>
+
+        <h2>Our Current Property Portfolio</h2>
+        <p>
+          Homland Ivy Homes Limited currently presents three confirmed property offerings:
+        </p>
+        <ul class="portfolio-summary-list">
+          {PROPERTIES.map((property) => (
+            <li>
+              <a href={`/properties/${property.slug}/`}>
+                <strong>{property.name}</strong> — {property.location}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="about-sidebar">
+        <div class="sidebar-box">
+          <h3>Our Approach to Buyer Confidence</h3>
+          <ul class="principles-list">
+            <li>
+              <strong>Clarity First:</strong> Property details, payment terms, and documentation status are communicated directly by our sales advisors.
+            </li>
+            <li>
+              <strong>Direct Human Support:</strong> Prospective buyers speak directly with our team via WhatsApp or scheduled consultations—not automated bots.
+            </li>
+            <li>
+              <strong>Inspection-Led Decisions:</strong> We welcome on-site visits in Kuja, Dawaki, and Makurdi, as well as representative inspections for diaspora clients.
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-box sidebar-box--dark">
+          <h3>Connect With Our Team</h3>
+          <p>
+            Have questions about our company or want to request current estate availability?
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.25rem;">
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+            >
+              Chat on WhatsApp
+            </a>
+            <a href="/contact/" class="btn btn-outline-light">
+              Send an Enquiry
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--color-bg-warm);
+    padding-block: var(--space-16);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: var(--space-4);
+  }
+
+  .page-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-body);
+    max-width: 680px;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 1.35fr 0.85fr;
+    }
+  }
+
+  .about-main h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .about-main p {
+    color: var(--color-text-body);
+    margin-bottom: var(--space-4);
+  }
+
+  .portfolio-summary-list {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .portfolio-summary-list a {
+    color: var(--color-dark);
+  }
+
+  .portfolio-summary-list a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .about-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .sidebar-box {
+    padding: var(--space-8);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-white);
+  }
+
+  .sidebar-box h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .sidebar-box--dark {
+    background-color: var(--color-dark);
+    color: #D4D4D4;
+    border-color: var(--color-dark);
+    border-top: 4px solid var(--color-primary);
+  }
+
+  .sidebar-box--dark h3 {
+    color: var(--color-white);
+  }
+
+  .principles-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-body);
+  }
+</style>

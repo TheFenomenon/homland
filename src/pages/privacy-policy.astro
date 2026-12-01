@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../data/site';
+---
+
+<BaseLayout
+  title={`Privacy Policy | ${SITE_CONFIG.companyName}`}
+  description={`Privacy Policy explaining how ${SITE_CONFIG.companyName} collects, uses, and protects personal information submitted through our website.`}
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Legal & Data Protection</span>
+      <h1>Privacy Policy</h1>
+      <p class="page-lead">
+        How {SITE_CONFIG.companyName} handles personal information submitted through our website and property enquiry channels.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-content">
+      <h2>1. Information We Collect</h2>
+      <p>
+        When you submit a property enquiry through our website, we only collect the information you voluntarily provide: your full name, email address, telephone number, country of residence, property of interest, and enquiry message. We do not collect payment card details or sensitive financial credentials on this website.
+      </p>
+
+      <h2>2. How We Use Your Information</h2>
+      <p>
+        We use the personal information you submit solely to:
+      </p>
+      <ul>
+        <li>Respond to your questions regarding our estates in Abuja and Makurdi.</li>
+        <li>Share requested pricing schedules, payment arrangements, and documentation details.</li>
+        <li>Coordinate physical or virtual site inspections at your request.</li>
+      </ul>
+
+      <h2>3. WhatsApp & Third-Party Services</h2>
+      <p>
+        When you click a WhatsApp button on this website, you are directed to WhatsApp to review and send your message directly to our official sales desk ({SITE_CONFIG.contact.phonePrimary}). Written form submissions are processed through a secure form-delivery provider strictly for routing your enquiry to our sales team.
+      </p>
+
+      <h2>4. Data Security & Retention</h2>
+      <p>
+        We serve our website over encrypted HTTPS connections and restrict access to customer enquiries to authorized sales personnel of {SITE_CONFIG.companyName}. We do not sell, rent, or trade your personal information to third-party marketers.
+      </p>
+
+      <h2>5. Contact Us Regarding Your Data</h2>
+      <p>
+        You may request access to, correction of, or deletion of your enquiry records by contacting {SITE_CONFIG.companyName} at our office ({SITE_CONFIG.contact.officeAddress}) or via telephone/WhatsApp at {SITE_CONFIG.contact.phoneDisplay}.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--color-bg-warm);
+    padding-block: var(--space-16);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: var(--space-4);
+  }
+
+  .page-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-body);
+    max-width: 680px;
+  }
+
+  .legal-content {
+    max-width: 800px;
+  }
+
+  .legal-content h2 {
+    font-size: var(--text-xl);
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-3);
+  }
+
+  .legal-content h2:first-child {
+    margin-top: 0;
+  }
+
+  .legal-content p,
+  .legal-content li {
+    color: var(--color-text-body);
+    margin-bottom: var(--space-4);
+  }
+
+  .legal-content ul {
+    padding-left: 1.5rem;
+    margin-bottom: var(--space-4);
+  }
+</style>

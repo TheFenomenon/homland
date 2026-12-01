@@ -1,0 +1,214 @@
+---
+import { SITE_CONFIG, buildWhatsAppUrl } from '../data/site';
+import { PROPERTIES } from '../data/properties';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <!-- Brand Column -->
+    <div class="footer-brand">
+      <a href="/" aria-label={`${SITE_CONFIG.companyName} — Home`}>
+        <img
+          src={SITE_CONFIG.logos.darkBg}
+          alt={`${SITE_CONFIG.companyName} Logo`}
+          width="280"
+          height="86"
+          class="footer-logo"
+        />
+      </a>
+      <p class="footer-tagline">
+        {SITE_CONFIG.tagline} Connecting local and international buyers with verified residential and investment property opportunities in Nigeria.
+      </p>
+      <a
+        href={buildWhatsAppUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-sm"
+      >
+        Speak With Sales on WhatsApp
+      </a>
+    </div>
+
+    <!-- Navigation Column -->
+    <div>
+      <h3 class="footer-heading">Company</h3>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/properties/">All Properties</a></li>
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/contact/">Contact & Enquiries</a></li>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Properties Column -->
+    <div>
+      <h3 class="footer-heading">Featured Estates</h3>
+      <ul class="footer-links">
+        {PROPERTIES.map((property) => (
+          <li>
+            <a href={`/properties/${property.slug}/`}>
+              {property.name} — <span class="footer-loc">{property.city}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Contact Column -->
+    <div>
+      <h3 class="footer-heading">Contact Details</h3>
+      <ul class="footer-contact-list">
+        <li>
+          <span class="contact-label">WhatsApp Sales Desk:</span>
+          <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" class="highlight-link">
+            {SITE_CONFIG.isWhatsappConfigured
+              ? `+${SITE_CONFIG.whatsappNumber}`
+              : 'Available via WhatsApp Click-to-Chat'}
+          </a>
+        </li>
+        <li>
+          <span class="contact-label">Telephone:</span>
+          <span>{SITE_CONFIG.contact.phoneDisplay || 'Official line to be announced'}</span>
+        </li>
+        <li>
+          <span class="contact-label">Email:</span>
+          <span>{SITE_CONFIG.contact.email || 'Official email to be announced'}</span>
+        </li>
+        <li>
+          <span class="contact-label">Office Address:</span>
+          <span>{SITE_CONFIG.contact.officeAddress || 'Office location to be announced'}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>© {currentYear} {SITE_CONFIG.companyName}. All rights reserved.</p>
+      <p class="footer-legal-note">
+        Property specifications, availability, and pricing are subject to official confirmation by Homland Ivy Homes Limited.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-dark);
+    color: #D4D4D4;
+    padding-top: var(--space-16);
+    border-top: 3px solid var(--color-primary);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    padding-bottom: var(--space-16);
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: 1.4fr 0.8fr 1fr 1.1fr;
+      gap: var(--space-8);
+    }
+  }
+
+  .footer-logo {
+    height: 84px;
+    width: auto;
+    max-width: 380px;
+    object-fit: contain;
+    margin-bottom: var(--space-4);
+  }
+
+  .footer-tagline {
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: #A3A3A3;
+    margin-bottom: var(--space-6);
+    max-width: 340px;
+  }
+
+  .footer-heading {
+    color: var(--color-white);
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: var(--space-4);
+  }
+
+  .footer-links,
+  .footer-contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .footer-links a {
+    color: #D4D4D4;
+    transition: color var(--transition-fast);
+  }
+
+  .footer-links a:hover {
+    color: var(--color-primary);
+  }
+
+  .footer-loc {
+    color: #8E8E8E;
+  }
+
+  .footer-contact-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .contact-label {
+    font-size: var(--text-xs);
+    color: #8E8E8E;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .highlight-link {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .highlight-link:hover {
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-block: var(--space-6);
+    font-size: var(--text-xs);
+    color: #8E8E8E;
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 768px) {
+    .footer-bottom-inner {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>

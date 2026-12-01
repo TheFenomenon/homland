@@ -1,0 +1,66 @@
+---
+import { buildWhatsAppUrl } from '../data/site';
+
+interface Props {
+  message?: string;
+  label?: string;
+}
+
+const { message, label = 'Chat on WhatsApp' } = Astro.props;
+const whatsappHref = buildWhatsAppUrl(message);
+---
+
+<a
+  href={whatsappHref}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="whatsapp-float"
+  aria-label={label}
+>
+  <svg
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.182-1.359a9.93 9.93 0 0 0 4.849 1.262h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2zm5.818 14.274c-.246.693-1.428 1.326-1.986 1.41-.513.076-1.162.108-1.875-.119-.432-.137-.987-.321-1.698-.628-2.988-1.29-4.939-4.299-5.088-4.498-.149-.199-1.215-1.617-1.215-3.084 0-1.467.768-2.188 1.041-2.486.273-.298.596-.373.795-.373.199 0 .397.002.571.01.183.009.429-.07.671.512.248.597.844 2.062.919 2.211.074.149.124.323.025.522-.099.199-.149.323-.298.497-.149.174-.313.389-.447.522-.149.149-.304.311-.131.609.174.298.772 1.274 1.658 2.064 1.139 1.016 2.099 1.331 2.397 1.48.298.149.472.124.646-.075.174-.199.745-.869.944-1.167.199-.298.397-.248.671-.149.273.099 1.739.82 2.037.969.298.149.497.224.571.348.075.124.075.721-.171 1.414z" />
+  </svg>
+  <span class="whatsapp-float-text">{label}</span>
+</a>
+
+<style>
+  .whatsapp-float {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: var(--color-whatsapp);
+    color: #0B3B1E;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    padding: 0.75rem 1.15rem;
+    border-radius: 999px;
+    box-shadow: var(--shadow-lg);
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .whatsapp-float:hover {
+    background-color: var(--color-whatsapp-hover);
+    transform: translateY(-2px);
+  }
+
+  .whatsapp-float-text {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .whatsapp-float-text {
+      display: inline;
+    }
+  }
+</style>
