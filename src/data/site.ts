@@ -27,7 +27,7 @@ export interface SiteConfig {
     isConfigured: boolean;
   };
   analytics: {
-    ga4MeasurementId: string | null; // e.g. 'G-XXXXXXXXXX' — leave null until created
+    ga4MeasurementId: string | null;
   };
   social: {
     facebook: string | null;
@@ -57,7 +57,7 @@ export const SITE_CONFIG: SiteConfig = {
     phonePrimary: '+234 703 729 9032',
     phoneSecondary: '+234 803 314 6083',
     phoneDisplay: '+234 703 729 9032 / +234 803 314 6083',
-    email: null, // [Awaiting official company email address from CEO]
+    email: 'homlandivyhomesltd@gmail.com',
     officeAddress: 'Plot 1019 Gimbiya Street, Garki, FCT Abuja, Nigeria'
   },
   formService: {
@@ -70,7 +70,7 @@ export const SITE_CONFIG: SiteConfig = {
     ga4MeasurementId: null
   },
   social: {
-    facebook: null,
+    facebook: 'https://www.facebook.com/profile.php?id=61577299636229',
     instagram: null,
     tiktok: null
   },
