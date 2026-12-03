@@ -65,34 +65,39 @@ const faqs = [
   description={SITE_CONFIG.seo.defaultDescription}
 >
   <!-- 2. HERO SECTION -->
-  <!-- ======================================================================
-     SECTION 1: MINIMAL EDITORIAL HERO
-     ====================================================================== -->
-<section class="hero-section" aria-labelledby="hero-heading">
-  <div class="hero-overlay" aria-hidden="true"></div>
-  <div class="container hero-container">
-    <div class="hero-content">
-      <span class="hero-eyebrow">Abuja & Makurdi Real Estate</span>
-      <h1 id="hero-heading" class="hero-title">
-        Find a place to call home. Invest in a place to grow.
-      </h1>
-      <p class="hero-subtitle">
-        Verified residential plots and luxury terrace homes in fast-growing corridors across FCT Abuja and Benue State—with transparent pricing and flexible payment plans.
-      </p>
-      <div class="hero-actions">
-        <a href="/properties/" class="btn btn-primary">Explore Properties</a>
-        <a
-          href={buildWhatsAppUrl('Hello Homland Ivy Homes, I would like to book an inspection or request more details on your available estates.')}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-outline"
-        >
-          Book Site Inspection
-        </a>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow">Abuja & Makurdi Real Estate</span>
+        <h1>Find a place to call home. Invest in a place to grow.</h1>
+        <p class="hero-subtitle">
+          Discover residential and land investment opportunities from <strong>{SITE_CONFIG.companyName}</strong> in Kuja (Abuja), Dawaki (Abuja), and Makurdi (Benue State).
+        </p>
+
+        <div class="hero-actions">
+          <a href="/properties/" class="btn btn-primary">
+            Explore Our Estates
+          </a>
+          <a
+            href={buildWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp"
+          >
+            Chat With Sales on WhatsApp
+          </a>
+        </div>
+
+        <div class="hero-locations-strip">
+          <span class="strip-label">Active Locations:</span>
+          <a href="/properties/zenith-crest/">Kuja, Abuja</a>
+          <span aria-hidden="true">•</span>
+          <a href="/properties/brook-1-rockville/">Dawaki, Abuja</a>
+          <span aria-hidden="true">•</span>
+          <a href="/properties/ivy-city/">Makurdi, Benue State</a>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+
       <!-- Architectural Hero Card -->
       <aside class="hero-card" aria-label="Portfolio Overview">
         <div class="hero-card-header">
@@ -294,98 +299,18 @@ const faqs = [
 
 <style>
   /* Hero */
-  /* ==========================================================================
-   MINIMAL HERO WITH BOTTOM-RIGHT ARCHITECTURAL VISUAL
-   ========================================================================== */
-.hero-section {
-  position: relative;
-  background-color: #faf7f4;
-  background-image: url('/images/hero/hero.jpg');
-  background-repeat: no-repeat;
-  background-position: right bottom;
-  background-size: cover;
-  min-height: clamp(540px, 72vh, 720px);
-  display: flex;
-  align-items: center;
-  padding-block: clamp(4rem, 8vw, 6.5rem);
-  overflow: hidden;
-  border-bottom: 1px solid rgba(20, 20, 20, 0.06);
-}
-
-/* Subtle left-side protective wash so text stays crisp at every viewport width */
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(250, 247, 244, 0.94) 0%,
-    rgba(250, 247, 244, 0.82) 48%,
-    rgba(250, 247, 244, 0.15) 75%,
-    rgba(250, 247, 244, 0) 100%
-  );
-  pointer-events: none;
-}
-
-.hero-container {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-}
-
-.hero-content {
-  max-width: 580px;
-}
-
-.hero-eyebrow {
-  display: inline-block;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-primary, #e86c1f);
-  margin-bottom: 1rem;
-}
-
-.hero-title {
-  font-size: clamp(2.15rem, 4.2vw, 3.4rem);
-  line-height: 1.12;
-  font-weight: 700;
-  color: #141414;
-  margin-bottom: 1.25rem;
-  letter-spacing: -0.02em;
-}
-
-.hero-subtitle {
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
-  line-height: 1.65;
-  color: #3f3f46;
-  margin-bottom: 2rem;
-  max-width: 520px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.875rem;
-}
-
-/* Mobile & Tablet: keep the house subtle at bottom-right while protecting text */
-@media (max-width: 900px) {
-  .hero-section {
-    min-height: 520px;
-    background-position: 78% bottom;
-    padding-bottom: 9rem; /* Leaves clean breathing room above the house model */
+  .hero {
+    background-color: var(--color-bg-warm);
+    padding-block: var(--space-16);
+    border-bottom: 1px solid var(--color-border);
   }
 
-  .hero-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(250, 247, 244, 0.95) 0%,
-      rgba(250, 247, 244, 0.88) 62%,
-      rgba(250, 247, 244, 0.25) 100%
-    );
+  @media (min-width: 1024px) {
+    .hero {
+      padding-block: var(--space-24);
+    }
   }
-}
+
   .hero-grid {
     display: grid;
     grid-template-columns: 1fr;
