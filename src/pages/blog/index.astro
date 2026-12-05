@@ -1,0 +1,464 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BLOG_POSTS } from '../../data/blog';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../../data/site';
+
+const categories = [
+  'All Articles',
+  'Abuja Real Estate',
+  'Makurdi & Benue',
+  'Buyer Due Diligence',
+  'Diaspora Investing',
+  'Property Investment',
+];
+
+const featuredPost = BLOG_POSTS[0];
+const remainingPosts = BLOG_POSTS.slice(1);
+
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `${SITE_CONFIG.companyName} Real Estate Insights & Buyer Guides`,
+  description:
+    'In-depth guides on buying land and homes in Abuja and Makurdi, verifying C of O titles, diaspora real estate investing, and property development in Nigeria.',
+  url: `${SITE_CONFIG.seo.siteUrl}/blog/`,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.companyName,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_CONFIG.seo.siteUrl}${SITE_CONFIG.logos.lightBg}`
+    }
+  },
+  blogPost: BLOG_POSTS.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.metaDescription,
+    datePublished: post.publishedDate,
+    dateModified: post.updatedDate,
+    url: `${SITE_CONFIG.seo.siteUrl}/blog/${post.slug}/`,
+    image: post.featuredImage.url,
+    author: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.companyName
+    }
+  }))
+};
+---
+
+<BaseLayout
+  title={`Real Estate Blog & Buyer Guides | ${SITE_CONFIG.companyName}`}
+  description="Read comprehensive Nigerian real estate guides on C of O title verification in Abuja, investing in Kuje, Dawaki, and Makurdi, and diaspora property buying."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(blogSchema)} />
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Insights & Buyer Education</span>
+      <h1>Real Estate Blog & Investment Guides</h1>
+      <p class="page-lead">
+        In-depth, transparent guidance on land title verification, Abuja and Makurdi growth corridors, flexible payment structures, and diaspora property ownership in Nigeria.
+      </p>
+
+      <!-- Category Filter Pills -->
+      <div class="category-bar" role="tablist" aria-label="Filter articles by category">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class:list={['cat-pill', { active: idx === 0 }]}
+            data-category={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED LEAD ARTICLE -->
+  <section class="section">
+    <div class="container">
+      <article class="featured-article" data-post-category={featuredPost.category}>
+        <a href={`/blog/${featuredPost.slug}/`} class="featured-media">
+          <img
+            src={featuredPost.featuredImage.url}
+            alt={featuredPost.featuredImage.alt}
+            width="1200"
+            height="750"
+            loading="eager"
+          />
+        </a>
+        <div class="featured-body">
+          <div class="post-meta">
+            <span class="post-badge">{featuredPost.category}</span>
+            <span>{featuredPost.readingTime}</span>
+            <span aria-hidden="true">•</span>
+            <time datetime={featuredPost.publishedDate}>
+              {new Date(featuredPost.publishedDate).toLocaleDateString('en-NG', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+              })}
+            </time>
+          </div>
+
+          <h2>
+            <a href={`/blog/${featuredPost.slug}/`}>{featuredPost.title}</a>
+          </h2>
+          <p class="featured-excerpt">{featuredPost.excerpt}</p>
+
+          <div class="featured-footer">
+            <span class="author-byline">Property Advisory Desk</span>
+            <a href={`/blog/${featuredPost.slug}/`} class="btn btn-primary btn-sm">
+              Read Full Guide →
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ALL ARTICLES GRID -->
+      <div class="blog-grid" id="blog-posts-grid">
+        {remainingPosts.map((post) => (
+          <article class="blog-card" data-post-category={post.category}>
+            <a href={`/blog/${post.slug}/`} class="blog-card-img">
+              <img
+                src={post.featuredImage.url}
+                alt={post.featuredImage.alt}
+                width="800"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <div class="blog-card-body">
+              <div class="post-meta">
+                <span class="post-badge">{post.category}</span>
+                <span>{post.readingTime}</span>
+              </div>
+
+              <h3>
+                <a href={`/blog/${post.slug}/`}>{post.title}</a>
+              </h3>
+              <p>{post.excerpt}</p>
+
+              <div class="blog-card-footer">
+                <time datetime={post.publishedDate}>
+                  {new Date(post.publishedDate).toLocaleDateString('en-NG', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                  })}
+                </time>
+                <a href={`/blog/${post.slug}/`} class="read-more-link">
+                  Read Article →
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVERSION BANNER -->
+  <section class="section section--dark">
+    <div class="container cta-row">
+      <div>
+        <span class="eyebrow">Have a Specific Question?</span>
+        <h2 style="color: var(--color-white); margin-bottom: 0.5rem;">
+          Speak Directly With Our Abuja & Makurdi Property Advisors
+        </h2>
+        <p style="color: #D4D4D4; max-width: 600px;">
+          Get verified pricing sheets, title documentation details, or schedule a physical or virtual inspection.
+        </p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+        <a
+          href={buildWhatsAppUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp"
+        >
+          Chat on WhatsApp
+        </a>
+        <a href="/properties/" class="btn btn-outline-light">
+          Explore Estates
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--color-bg-warm);
+    padding-block: clamp(3.5rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+  }
+
+  .page-lead {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    color: var(--color-text-body);
+    max-width: 68ch;
+    margin-bottom: 2rem;
+  }
+
+  .category-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .cat-pill {
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .cat-pill:hover,
+  .cat-pill.active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .featured-article {
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 3.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (min-width: 960px) {
+    .featured-article {
+      grid-template-columns: 1.08fr 1fr;
+    }
+  }
+
+  .featured-media {
+    display: block;
+    overflow: hidden;
+    background-color: var(--color-bg-warm);
+  }
+
+  .featured-media img {
+    width: 100%;
+    height: 100%;
+    min-height: 290px;
+    max-height: 450px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .featured-article:hover .featured-media img {
+    transform: scale(1.03);
+  }
+
+  .featured-body {
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .featured-body h2 {
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    margin-block: 0.85rem 1rem;
+    line-height: 1.28;
+  }
+
+  .featured-body h2 a:hover {
+    color: var(--color-primary);
+  }
+
+  .featured-excerpt {
+    color: var(--color-text-body);
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+  }
+
+  .featured-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .author-byline {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .blog-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .blog-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .blog-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .blog-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .blog-card.is-hidden,
+  .featured-article.is-hidden {
+    display: none;
+  }
+
+  .blog-card-img {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--color-bg-warm);
+  }
+
+  .blog-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .blog-card:hover .blog-card-img img {
+    transform: scale(1.04);
+  }
+
+  .blog-card-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .post-badge {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-primary);
+    background-color: rgba(232, 108, 31, 0.1);
+    padding: 0.28rem 0.65rem;
+    border-radius: 4px;
+  }
+
+  .blog-card-body h3 {
+    font-size: 1.15rem;
+    line-height: 1.38;
+    margin-block: 0.85rem;
+  }
+
+  .blog-card-body h3 a:hover {
+    color: var(--color-primary);
+  }
+
+  .blog-card-body p {
+    font-size: var(--text-sm);
+    line-height: 1.68;
+    color: var(--color-text-body);
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+
+  .blog-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-bg-warm);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .read-more-link {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .read-more-link:hover {
+    text-decoration: underline;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+</style>
+
+<script>
+  const pills = document.querySelectorAll<HTMLButtonElement>('.cat-pill');
+  const cards = document.querySelectorAll<HTMLElement>('[data-post-category]');
+
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const selected = pill.dataset.category || 'All Articles';
+      pills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+
+      cards.forEach((card) => {
+        const cat = card.dataset.postCategory;
+        const match = selected === 'All Articles' || cat === selected;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+</script>
