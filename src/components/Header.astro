@@ -6,6 +6,7 @@ const currentPath = Astro.url.pathname;
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Properties', href: '/properties/' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'About Us', href: '/about/' },
   { label: 'Contact Us', href: '/contact/' },
 ];
@@ -16,7 +17,7 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="site-header">
+<header class="site-header" id="site-header">
   <div class="container header-inner">
     <a href="/" class="brand-logo" aria-label={`${SITE_CONFIG.companyName} — Home`}>
       <img
@@ -71,12 +72,12 @@ function isActive(href: string): boolean {
   </div>
 
   <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-nav-drawer" hidden>
+  <div class="mobile-drawer" id="mobile-nav-drawer" aria-hidden="true">
     <div class="container mobile-drawer-inner">
       <nav aria-label="Mobile Navigation">
         <ul class="mobile-nav-list">
-          {navLinks.map((link) => (
-            <li>
+          {navLinks.map((link, index) => (
+            <li style={`--stagger-index: ${index};`}>
               <a
                 href={link.href}
                 class:list={['mobile-nav-link', { active: isActive(link.href) }]}
@@ -110,25 +111,49 @@ function isActive(href: string): boolean {
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 100;
-    background-color: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(8px);
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--color-border);
+    transition:
+      background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-header.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 28px -8px rgba(17, 17, 17, 0.09);
+    border-bottom-color: rgba(17, 17, 17, 0.08);
   }
 
   .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 88px;
-    padding-block: 0.5rem;
+    min-height: 82px;
+    padding-block: 0.45rem;
     gap: var(--space-4);
+    transition:
+      padding-block 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      min-height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-header.is-scrolled .header-inner {
+    min-height: 70px;
+    padding-block: 0.35rem;
   }
 
   .brand-logo {
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .brand-logo:hover {
+    transform: translateY(-1px);
   }
 
   .logo-img {
@@ -136,6 +161,13 @@ function isActive(href: string): boolean {
     width: auto;
     max-width: 240px;
     object-fit: contain;
+    transition:
+      height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      max-width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-header.is-scrolled .logo-img {
+    height: 60px;
   }
 
   @media (min-width: 768px) {
@@ -147,6 +179,12 @@ function isActive(href: string): boolean {
     .logo-img {
       height: 234px;
       max-width: 480px;
+    }
+
+    /* Smoothly condenses the 234px logo on scroll so sticky header never blocks listings */
+    .site-header.is-scrolled .logo-img {
+      height: 84px;
+      max-width: 210px;
     }
   }
 
@@ -162,11 +200,20 @@ function isActive(href: string): boolean {
 
   .desktop-cta {
     display: none;
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.22s ease;
   }
 
   @media (min-width: 768px) {
     .desktop-cta {
       display: inline-flex;
+    }
+
+    .desktop-cta:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 18px -4px rgba(232, 108, 31, 0.42);
     }
   }
 
@@ -194,15 +241,11 @@ function isActive(href: string): boolean {
     color: var(--color-dark);
     padding-block: 0.5rem;
     position: relative;
-    transition: color var(--transition-fast);
+    transition: color 0.22s ease;
   }
 
-  .nav-link:hover,
-  .nav-link.active {
-    color: var(--color-primary);
-  }
-
-  .nav-link.active::after {
+  /* Animated gliding underline for both hover and active route */
+  .nav-link::after {
     content: '';
     position: absolute;
     left: 0;
@@ -210,9 +253,22 @@ function isActive(href: string): boolean {
     bottom: 0;
     height: 2px;
     background-color: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Hamburger Button */
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--color-primary);
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    transform: scaleX(1);
+  }
+
+  /* Hamburger Button with Morphing X Animation */
   .mobile-menu-btn {
     display: inline-flex;
     flex-direction: column;
@@ -225,20 +281,64 @@ function isActive(href: string): boolean {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .mobile-menu-btn:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-bg-warm);
   }
 
   .hamburger-line {
     width: 20px;
     height: 2px;
     background-color: var(--color-dark);
-    transition: transform var(--transition-fast);
+    border-radius: 2px;
+    transform-origin: center;
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
   }
 
-  /* Mobile Drawer */
+  .mobile-menu-btn[aria-expanded='true'] .hamburger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .mobile-menu-btn[aria-expanded='true'] .hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .mobile-menu-btn[aria-expanded='true'] .hamburger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Smooth Animated Mobile Drawer */
   .mobile-drawer {
-    background-color: var(--color-white);
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--color-border);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 18px 36px -12px rgba(17, 17, 17, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition:
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.28s;
+  }
+
+  .mobile-drawer.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
   }
 
   .mobile-drawer-inner {
@@ -252,7 +352,21 @@ function isActive(href: string): boolean {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-1);
+  }
+
+  .mobile-nav-list li {
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity 0.26s ease,
+      transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--stagger-index, 0) * 45ms);
+  }
+
+  .mobile-drawer.is-open .mobile-nav-list li {
+    opacity: 1;
+    transform: translateX(0);
   }
 
   .mobile-nav-link {
@@ -261,11 +375,15 @@ function isActive(href: string): boolean {
     font-family: var(--font-heading);
     font-size: var(--text-lg);
     font-weight: 600;
+    color: var(--color-dark);
     border-bottom: 1px solid var(--color-bg-warm);
+    transition: color 0.2s ease, padding-left 0.2s ease;
   }
 
+  .mobile-nav-link:hover,
   .mobile-nav-link.active {
     color: var(--color-primary);
+    padding-left: 0.85rem;
   }
 
   .mobile-drawer-cta {
@@ -273,18 +391,77 @@ function isActive(href: string): boolean {
     flex-direction: column;
     gap: var(--space-3);
   }
+
+  /* Accessibility: Respect OS reduced motion setting */
+  @media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .header-inner,
+    .brand-logo,
+    .logo-img,
+    .desktop-cta,
+    .nav-link::after,
+    .hamburger-line,
+    .mobile-drawer,
+    .mobile-nav-list li,
+    .mobile-nav-link {
+      transition: none !important;
+    }
+  }
 </style>
 
 <script>
+  const header = document.getElementById('site-header');
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-nav-drawer');
 
+  // Sticky condense state with hysteresis to prevent scroll jitter
+  if (header) {
+    let isScrolled = false;
+    const handleScroll = () => {
+      const y = window.scrollY;
+      if (!isScrolled && y > 48) {
+        isScrolled = true;
+        header.classList.add('is-scrolled');
+      } else if (isScrolled && y < 16) {
+        isScrolled = false;
+        header.classList.remove('is-scrolled');
+      }
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+  }
+
+  // Animated mobile drawer toggle & outside-click / Escape dismissal
   if (toggleBtn && drawer) {
+    const setMenuOpen = (open: boolean) => {
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      drawer.setAttribute('aria-hidden', String(!open));
+      drawer.classList.toggle('is-open', open);
+    };
+
     toggleBtn.addEventListener('click', () => {
       const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-      toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
-      toggleBtn.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
-      drawer.hidden = isExpanded;
+      setMenuOpen(!isExpanded);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        toggleBtn.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as Node;
+      if (
+        toggleBtn.getAttribute('aria-expanded') === 'true' &&
+        !drawer.contains(target) &&
+        !toggleBtn.contains(target)
+      ) {
+        setMenuOpen(false);
+      }
     });
   }
 </script>

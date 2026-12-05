@@ -6,7 +6,7 @@ import { PROPERTIES } from '../data/properties';
 
 <BaseLayout
   title={`About Us | ${SITE_CONFIG.companyName}`}
-  description={`Learn about ${SITE_CONFIG.companyName}, a Nigerian real estate and property development company offering estates in Abuja and Makurdi.`}
+  description={`Learn about ${SITE_CONFIG.companyName}, led by CEO Queen Iveren Tser, offering verified residential and land investment opportunities in Abuja and Makurdi.`}
 >
   <section class="page-hero">
     <div class="container">
@@ -18,6 +18,41 @@ import { PROPERTIES } from '../data/properties';
     </div>
   </section>
 
+  <!-- EXECUTIVE LEADERSHIP SECTION -->
+  <section class="section section--warm leadership-section" aria-labelledby="leadership-heading">
+    <div class="container leadership-grid">
+      <div class="leadership-media">
+        <div class="portrait-frame">
+          <img
+            src="/images/profile.jpg"
+            alt="Queen Iveren Tser, Chief Executive Officer of Homland Ivy Homes Limited"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <div class="leadership-content">
+        <span class="eyebrow">Executive Leadership</span>
+        <h2 id="leadership-heading">Queen Iveren Tser</h2>
+        <p class="leadership-role">Chief Executive Officer, Homland Ivy Homes Ltd.</p>
+
+        <div class="leadership-bio">
+          <p>
+            Queen Iveren Tser is the Chief Executive Officer of Homland Ivy Homes Ltd., where she provides strategic leadership and drives the company’s vision of making property ownership and real estate investment more accessible.
+          </p>
+          <p>
+            With a passion for business growth, client relationships, and wealth creation through real estate, she is committed to building a brand founded on trust, professionalism, and lasting value.
+          </p>
+          <p>
+            Her leadership reflects a commitment to helping individuals and families make informed property decisions and take meaningful steps towards securing their future.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPANY OVERVIEW & APPROACH -->
   <section class="section">
     <div class="container about-grid">
       <div class="about-main">
@@ -29,11 +64,7 @@ import { PROPERTIES } from '../data/properties';
           We serve both domestic Nigerian buyers and Nigerians in the diaspora or international investors seeking structured guidance, transparent communication, and direct access to our sales team before making a property commitment.
         </p>
 
-        <div class="placeholder-notice" style="margin-block: 2rem;">
-          <strong>Editable Company Profile Placeholder:</strong> Official founding background, corporate mission & vision statements, CAC registration highlights, and executive leadership profiles will be published here once approved by the CEO.
-        </div>
-
-        <h2>Our Current Property Portfolio</h2>
+        <h2 style="margin-top: var(--space-10);">Our Current Property Portfolio</h2>
         <p>
           Homland Ivy Homes Limited currently presents three confirmed property offerings:
         </p>
@@ -59,7 +90,7 @@ import { PROPERTIES } from '../data/properties';
               <strong>Direct Human Support:</strong> Prospective buyers speak directly with our team via WhatsApp or scheduled consultations—not automated bots.
             </li>
             <li>
-              <strong>Inspection-Led Decisions:</strong> We welcome on-site visits in Kuja, Dawaki, and Makurdi, as well as representative inspections for diaspora clients.
+              <strong>Inspection-Led Decisions:</strong> We welcome on-site visits in Kuje, Dawaki, and Makurdi, as well as representative inspections for diaspora clients.
             </li>
           </ul>
         </div>
@@ -106,6 +137,80 @@ import { PROPERTIES } from '../data/properties';
     max-width: 680px;
   }
 
+  /* Executive Leadership Section */
+  .leadership-section {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .leadership-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .leadership-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: var(--space-12);
+    }
+  }
+
+  .portrait-frame {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    aspect-ratio: 4 / 5;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 900px) {
+    .portrait-frame {
+      margin-inline: 0;
+    }
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .leadership-content h2 {
+    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+    color: var(--color-dark);
+    margin-bottom: var(--space-2);
+  }
+
+  .leadership-role {
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--color-primary);
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .leadership-bio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    color: var(--color-text-body);
+    line-height: 1.7;
+  }
+
+  .leadership-bio p {
+    margin: 0;
+  }
+
+  /* Company Overview & Sidebar */
   .about-grid {
     display: grid;
     grid-template-columns: 1fr;
